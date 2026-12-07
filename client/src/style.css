@@ -578,17 +578,6 @@ button {
   transform: scale(1.055);
   filter: saturate(1.08);
 }
-.product-tag {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  padding: 7px 9px;
-  background: rgba(250, 248, 244, 0.93);
-  color: #4f4235;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
 .detail-link {
   display: inline-flex;
   align-items: center;

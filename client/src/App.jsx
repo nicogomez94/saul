@@ -516,7 +516,6 @@ export default function App() {
                           <span>FOTOGRAFÍA PENDIENTE</span>
                         </div>
                       )}
-                      <span className="product-tag">{product.stockId}</span>
                     </button>
                     <div className="product-info">
                       <div className="product-overline">

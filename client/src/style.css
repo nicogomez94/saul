@@ -24,6 +24,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
+  font-size: 16px;
 }
 button,
 input,
@@ -243,7 +244,7 @@ button {
   max-width: 440px;
   margin: 0;
   color: #c5bcb2;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
 }
 .hero-actions {
@@ -380,7 +381,7 @@ button {
 }
 .intro-band-side {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -418,7 +419,7 @@ button {
   max-width: 310px;
   margin: 0 0 3px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .catalog-section .section-heading p {
@@ -650,7 +651,7 @@ button {
 }
 .product-bottom span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 16px;
 }
 .product-bottom a {
   display: inline-flex;
@@ -683,7 +684,7 @@ button {
   max-width: 420px;
   margin: 0 auto 24px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -728,7 +729,7 @@ button {
   max-width: 410px;
   margin: 0 0 27px;
   color: #c1b4a6;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.85;
 }
 .contact-section {
@@ -778,7 +779,7 @@ button {
   max-width: 330px;
   margin: 0 0 5px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.75;
 }
 .contact-grid {
@@ -1042,7 +1043,7 @@ button {
 .dialog-copy p {
   margin: 22px 0;
   color: #d1c4b7;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.8;
 }
 .dialog-specs {
@@ -1178,7 +1179,7 @@ button {
     font-size: 42px;
   }
   .hero p {
-    font-size: 12px;
+    font-size: 16px;
   }
   .hero-footnote {
     margin-top: 30px;
@@ -1259,7 +1260,7 @@ button {
     display: inline;
   }
   .hero p {
-    font-size: 11px;
+    font-size: 16px;
     line-height: 1.5;
   }
   .hero-actions {

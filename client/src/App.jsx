@@ -52,10 +52,14 @@ function useReveal() {
 
 function ProductDialog({ product, onClose, onAdd }) {
   const ref = useRef(null);
+  const lightboxRef = useRef(null);
+  const touchStart = useRef(null);
   const [photo, setPhoto] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   useEffect(() => {
     if (!product) return;
     setPhoto(0);
+    setLightboxOpen(false);
     ref.current?.showModal();
     const preloaders = (product.images || []).map((image) => {
       const preloader = new Image();
@@ -65,9 +69,17 @@ function ProductDialog({ product, onClose, onAdd }) {
     });
     return () => preloaders.forEach((preloader) => (preloader.src = ""));
   }, [product]);
+  useEffect(() => {
+    if (lightboxOpen && !lightboxRef.current?.open) {
+      lightboxRef.current?.showModal();
+    }
+  }, [lightboxOpen]);
   if (!product) return null;
   const photos = product.images || [];
+  const changePhoto = (step) =>
+    setPhoto((current) => (current + step + photos.length) % photos.length);
   return (
+    <>
     <dialog
       ref={ref}
       className="product-dialog"
@@ -87,12 +99,19 @@ function ProductDialog({ product, onClose, onAdd }) {
         <div className="dialog-media">
           <div className="dialog-photo">
             {photos.length ? (
-              <img
-                src={photos[photo]?.src}
-                alt={`${productTitle(product)}, foto ${photo + 1}`}
-                decoding="async"
-                fetchPriority="high"
-              />
+              <button
+                className="photo-expand"
+                onClick={() => setLightboxOpen(true)}
+                aria-label={`Ampliar foto ${photo + 1} de ${productTitle(product)}`}
+              >
+                <img
+                  src={photos[photo]?.src}
+                  alt={`${productTitle(product)}, foto ${photo + 1}`}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+                <span>Ampliar foto <Search size={15} /></span>
+              </button>
             ) : (
               <div className="product-placeholder">
                 <Guitar size={46} />
@@ -102,9 +121,7 @@ function ProductDialog({ product, onClose, onAdd }) {
             {photos.length > 1 && (
               <div className="photo-controls">
                 <button
-                  onClick={() =>
-                    setPhoto((photo - 1 + photos.length) % photos.length)
-                  }
+                  onClick={() => changePhoto(-1)}
                   aria-label="Foto anterior"
                 >
                   <ChevronLeft size={17} />
@@ -113,7 +130,7 @@ function ProductDialog({ product, onClose, onAdd }) {
                   {photo + 1} / {photos.length}
                 </span>
                 <button
-                  onClick={() => setPhoto((photo + 1) % photos.length)}
+                  onClick={() => changePhoto(1)}
                   aria-label="Foto siguiente"
                 >
                   <ChevronRight size={17} />
@@ -181,6 +198,84 @@ function ProductDialog({ product, onClose, onAdd }) {
         </div>
       </div>
     </dialog>
+    {lightboxOpen && (
+      <dialog
+        ref={lightboxRef}
+        className="photo-lightbox"
+        aria-label={`Galería de fotos de ${productTitle(product)}`}
+        onClose={() => setLightboxOpen(false)}
+        onClick={(event) => {
+          if (event.target === lightboxRef.current) lightboxRef.current.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changePhoto(-1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changePhoto(1);
+          }
+        }}
+      >
+        <div className="lightbox-content">
+          <header className="lightbox-header">
+            <span>{productTitle(product)}</span>
+            <button onClick={() => lightboxRef.current?.close()} aria-label="Cerrar galería">
+              <X size={22} />
+            </button>
+          </header>
+          <div
+            className="lightbox-stage"
+            onTouchStart={(event) => {
+              touchStart.current = {
+                x: event.touches[0].clientX,
+                y: event.touches[0].clientY,
+              };
+            }}
+            onTouchEnd={(event) => {
+              if (!touchStart.current || photos.length < 2) return;
+              const deltaX = event.changedTouches[0].clientX - touchStart.current.x;
+              const deltaY = event.changedTouches[0].clientY - touchStart.current.y;
+              if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                changePhoto(deltaX < 0 ? 1 : -1);
+              }
+              touchStart.current = null;
+            }}
+          >
+            {photos.length > 1 && (
+              <button className="lightbox-arrow previous" onClick={() => changePhoto(-1)} aria-label="Foto anterior">
+                <ChevronLeft size={28} />
+              </button>
+            )}
+            <img src={photos[photo]?.src} alt={`${productTitle(product)}, foto ${photo + 1} de ${photos.length}`} />
+            {photos.length > 1 && (
+              <button className="lightbox-arrow next" onClick={() => changePhoto(1)} aria-label="Foto siguiente">
+                <ChevronRight size={28} />
+              </button>
+            )}
+          </div>
+          <footer className="lightbox-footer">
+            <span>{photo + 1} / {photos.length}</span>
+            {photos.length > 1 && (
+              <div className="lightbox-thumbnails" aria-label="Fotos del producto">
+                {photos.map((image, index) => (
+                  <button
+                    key={image.id || image.src}
+                    className={photo === index ? "active" : ""}
+                    onClick={() => setPhoto(index)}
+                    aria-label={`Ver foto ${index + 1}`}
+                    aria-pressed={photo === index}
+                  >
+                    <img src={image.src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </footer>
+        </div>
+      </dialog>
+    )}
+    </>
   );
 }
 
